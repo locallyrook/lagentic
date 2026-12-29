@@ -1,0 +1,5 @@
+[build]
+jobs = 2 # keeps the PC usable while compiling
+
+[target.x86_64-pc-windows-gnu]
+linker = ".tools/mingw64/bin/gcc.exe"

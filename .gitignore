@@ -1,0 +1,7 @@
+data/
+target/
+.tools/
+.remember/
+Lagentic.exe
+WebView2Loader.dll
+gen/schemas/

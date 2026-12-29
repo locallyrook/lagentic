@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lagentic</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="fresh">
+<header id="bar" data-tauri-drag-region>
+  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1h5v11h9v5H3z"/><path class="ticks" d="M8 3H5.5M8 5.5H6.5M8 8H5.5M10 12v2.5M12.5 12v1.5M15 12v2.5"/></svg>
+  <strong data-tauri-drag-region>Lagentic</strong>
+  <button id="gear">Settings</button>
+  <button id="min" aria-label="Minimize"><svg viewBox="0 0 10 10"><path d="M0 5h10"/></svg></button>
+  <button id="max" aria-label="Maximize"><svg viewBox="0 0 10 10"><path d="M.5.5h9v9h-9z"/></svg></button>
+  <button id="close" aria-label="Close"><svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10"/></svg></button>
+</header>
+
+<aside id="side">
+  <button id="new"><span>New thread</span><kbd>Ctrl N</kbd></button>
+  <input id="find" type="search" placeholder="Find a thread" aria-label="Find a thread" spellcheck="false">
+  <nav id="threads" aria-label="Threads"></nav>
+  <section id="memory" aria-label="Model memory" aria-live="polite"></section>
+</aside>
+
+<main>
+  <div id="sheet">
+    <header id="head">
+      <h1 id="title"></h1><span id="where"></span>
+      <button id="toggle" aria-controls="changes" aria-expanded="false" hidden></button>
+    </header>
+    <div id="scroll" tabindex="-1"><div id="log"></div></div>
+  </div>
+  <div id="hero"></div>
+  <div id="dock">
+    <div id="error" role="alert" hidden></div>
+    <div id="approval" role="group" aria-label="Approval needed" hidden></div>
+    <form id="composer">
+      <textarea id="text" rows="1" aria-label="Message" placeholder="Describe a change, or ask about the code"></textarea>
+      <div class="controls">
+        <button type="button" id="folder" class="pick" popovertarget="folders"></button>
+        <button type="button" id="model" class="pick" popovertarget="models"></button>
+        <button id="send" class="primary">Send</button>
+      </div>
+    </form>
+    <div id="ideas"></div>
+  </div>
+</main>
+
+<aside id="changes" aria-label="Changes in this thread" hidden></aside>
+
+<dialog id="settings" aria-labelledby="settings-title"></dialog>
+<div id="folders" class="menu" popover></div>
+<div id="models" class="menu" popover></div>
+<script src="app.js"></script>
+</body>
+</html>
